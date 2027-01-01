@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="JM Assistant" />
-  <title>JM's Personal Assistant</title>
+  <meta name="apple-mobile-web-app-title" content="Buddy" />
+  <title>Buddy — Your Daily Sidekick</title>
 
-  <!-- SECTION 1: EXTERNAL CDN DEPENDENCIES (Tailwind CSS & Lucide Icons) -->
+  <!-- SECTION 1: EXTERNAL CDN DEPENDENCIES -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,7 @@
   <style>
     :root {
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --accent: #7c3aed;        /* Default: Nutanix Purple */
+      --accent: #7c3aed;
       --accent-soft: #f5f3ff;
       --accent-text: #5b21b6;
       --accent-border: #ddd6fe;
@@ -42,7 +42,6 @@
     [data-theme="slate"]   { --accent: #475569; --accent-soft: #f1f5f9; --accent-text: #1e293b; --accent-border: #cbd5e1; }
     [data-theme="cyan"]    { --accent: #0891b2; --accent-soft: #ecfeff; --accent-text: #155e75; --accent-border: #a5f3fc; }
 
-    /* Accent Utility Classes */
     .btn-accent { background-color: var(--accent); color: #ffffff; }
     .btn-accent:hover { filter: brightness(0.94); }
     .bg-accent-soft { background-color: var(--accent-soft); }
@@ -51,7 +50,7 @@
     .border-accent { border-color: var(--accent); }
     .ring-accent:focus { box-shadow: 0 0 0 2px var(--accent-border); border-color: var(--accent); outline: none; }
 
-    /* App Frame Sizing (430px Mobile Default + Full-Width Expand Toggle) */
+    /* App Frame Sizing */
     #app-shell {
       width: 100%;
       max-width: 430px;
@@ -59,29 +58,18 @@
       margin: 0 auto;
       transition: max-width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #app-shell.expanded {
-      max-width: 100%;
-    }
+    #app-shell.expanded { max-width: 100%; }
     #bottom-nav {
       width: 100%;
       max-width: 430px;
       transition: max-width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #bottom-nav.expanded {
-      max-width: 100%;
-    }
+    #bottom-nav.expanded { max-width: 100%; }
 
-    /* Responsive Card Grids when Expanded */
-    .card-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-    #app-shell.expanded .card-grid {
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    #app-shell.expanded .card-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
 
-    /* Surface Mode: LIGHT (Default) */
+    /* Surface Mode: LIGHT */
     body.surface-light { background-color: #e2e8f0; color: #0f172a; }
     body.surface-light #app-shell { background-color: #f8fafc; }
 
@@ -96,7 +84,7 @@
       border-color: #e5dcc9 !important;
     }
 
-    /* Surface Mode: DARK (Complete Contrast Overrides) */
+    /* Surface Mode: DARK */
     body.surface-dark { background-color: #020617; color: #f8fafc; }
     body.surface-dark #app-shell { background-color: #0b1120 !important; color: #f8fafc !important; box-shadow: 0 0 0 1px #1e293b; }
     body.surface-dark header,
@@ -118,14 +106,10 @@
       color: #e2e8f0 !important;
     }
     body.surface-dark .hover\:bg-slate-200:hover,
-    body.surface-dark .hover\:bg-slate-100:hover {
-      background-color: #334155 !important;
-    }
+    body.surface-dark .hover\:bg-slate-100:hover { background-color: #334155 !important; }
     body.surface-dark .border-slate-100,
     body.surface-dark .border-slate-200,
-    body.surface-dark .border-slate-300 {
-      border-color: #334155 !important;
-    }
+    body.surface-dark .border-slate-300 { border-color: #334155 !important; }
     body.surface-dark .text-slate-900,
     body.surface-dark .text-slate-800,
     body.surface-dark .text-slate-700 { color: #f1f5f9 !important; }
@@ -145,14 +129,9 @@
     body.surface-dark .bg-accent-soft { background-color: rgba(255, 255, 255, 0.08) !important; }
     body.surface-dark .text-accent-dark { color: #f8fafc !important; }
 
-    /* Clean Utility Tweaks */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .auto-textarea {
-      resize: none;
-      overflow-y: auto;
-      transition: height 0.1s ease;
-    }
+    .auto-textarea { resize: none; overflow-y: auto; transition: height 0.1s ease; }
     .pin-btn.pinned {
       background-color: var(--accent-soft);
       color: var(--accent);
@@ -173,7 +152,6 @@
     .card-color-slate   { background-color: #f8fafc !important; border-color: #cbd5e1 !important; border-left-color: #475569 !important; }
 
     body.surface-paper .card-color-default { background-color: #fffdf8 !important; border-left-color: #cbbba0 !important; }
-
     body.surface-dark .card-color-default { background-color: #111827 !important; border-left-color: #475569 !important; }
     body.surface-dark .card-color-rose    { background-color: rgba(225, 29, 72, 0.14) !important; border-color: rgba(244, 63, 94, 0.35) !important; border-left-color: #fb7185 !important; }
     body.surface-dark .card-color-amber   { background-color: rgba(217, 119, 6, 0.14) !important; border-color: rgba(245, 158, 11, 0.35) !important; border-left-color: #fbbf24 !important; }
@@ -188,25 +166,27 @@
   <!-- SECTION 3: MAIN APPLICATION SHELL -->
   <div id="app-shell" class="relative shadow-2xl flex flex-col">
 
-    <!-- HEADER -->
+    <!-- HEADER (Rebranded to Buddy) -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2">
-      <!-- Left: JM Logo Badge (Account & Sync Dropdown) -->
       <div class="flex items-center gap-2 min-w-0">
         <button id="btn-account-menu" type="button" title="Google Account & Cloud Sync"
-          class="w-9 h-9 rounded-xl btn-accent font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
-          JM
+          class="w-9 h-9 rounded-xl btn-accent font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
+          B
         </button>
         <div class="min-w-0 leading-tight">
-          <h1 class="text-sm font-extrabold tracking-tight truncate">JM's Assistant</h1>
-          <p id="sync-status-label" class="text-[10px] font-medium text-slate-500 truncate">Local Mode • Tap JM to Sync</p>
+          <h1 class="text-sm font-extrabold tracking-tight truncate">Buddy</h1>
+          <p id="sync-status-label" class="text-[10px] font-medium text-slate-500 truncate">Your Daily Sidekick • Offline Saved</p>
         </div>
       </div>
 
-      <!-- Right: Crisp Header Action Buttons -->
       <div class="flex items-center gap-1 shrink-0">
         <button id="btn-reminders" type="button" title="Enable Due Reminders" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm transition" aria-label="Reminders">🔔</button>
         <button id="btn-refresh" type="button" title="Refresh & Clear Cache" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm font-bold transition" aria-label="Refresh">↻</button>
         <button id="btn-backup" type="button" title="Export JSON Backup" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm transition" aria-label="Backup">💾</button>
+        <label title="Import / Restore JSON Backup" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm transition cursor-pointer" aria-label="Restore Backup">
+          📂
+          <input id="input-import-backup" type="file" accept=".json,application/json" class="hidden" />
+        </label>
         <button id="btn-email-digest" type="button" title="Email Digest (mailto)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm transition" aria-label="Email Digest">✉️</button>
         <button id="btn-wa-digest" type="button" title="Send All to WhatsApp" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm transition" aria-label="WhatsApp Digest">💬</button>
         <button id="btn-theme-menu" type="button" title="Themes & Surface Modes" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition" aria-label="Themes">
@@ -216,24 +196,20 @@
       </div>
     </header>
 
-    <!-- ACCOUNT & SYNC DROPDOWN POPOVER (Triggered by JM Logo) -->
+    <!-- ACCOUNT & SYNC DROPDOWN POPOVER -->
     <div id="account-menu" class="hidden fixed top-14 left-3 z-40 w-72 modal-surface bg-white border border-slate-200 rounded-2xl shadow-2xl p-3.5 space-y-3">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-extrabold">Account & Cloud Sync</span>
+        <span class="text-xs font-extrabold">Buddy Account & Sync</span>
         <button id="btn-close-account" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
       </div>
-
-      <!-- Signed Out State -->
       <div id="account-signed-out" class="space-y-2.5">
-        <p class="text-[11px] text-slate-500 leading-relaxed">Sign in with Google to sync tasks, notes, and archive in real time across your laptop, iPhone, and iPad.</p>
+        <p class="text-[11px] text-slate-500 leading-relaxed">Sign in with Google to sync your tasks, notes, categories, and archive in real time across your laptop, iPhone, and iPad.</p>
         <button id="btn-cloud-signin" type="button" class="w-full py-2.5 rounded-xl btn-accent text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
           <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
           <span>Sign in with Google</span>
         </button>
         <p id="cloud-env-note" class="text-[10px] text-amber-600 hidden"></p>
       </div>
-
-      <!-- Signed In State -->
       <div id="account-signed-in" class="hidden space-y-2.5">
         <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
           <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Signed in as</p>
@@ -270,12 +246,35 @@
     </div>
 
     <!-- SECTION 4: MAIN CONTENT AREA -->
-    <main class="flex-1 px-3.5 pt-3.5 pb-24 space-y-4">
+    <main class="flex-1 px-3.5 pt-3.5 pb-24 space-y-3.5">
 
-      <!-- ================================================================ -->
-      <!-- TAB 1: TASKS                                                     -->
-      <!-- ================================================================ -->
+      <!-- TAB 1: TASKS -->
       <section id="tab-tasks" class="space-y-3.5">
+
+        <!-- NEW: "Today's Focus" Daily Morning Reset Card -->
+        <div id="focus-card" class="card-surface bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm">☀️</span>
+              <h2 class="text-xs font-extrabold tracking-tight">Today's Focus</h2>
+            </div>
+            <span class="text-[10px] font-semibold text-slate-400">Daily Morning Reset</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-2 text-center">
+              <p id="focus-overdue-count" class="text-lg font-black text-rose-600 leading-none">0</p>
+              <p class="text-[10px] font-bold text-rose-700 mt-0.5">Overdue</p>
+            </div>
+            <div class="bg-accent-soft border border-slate-200 rounded-xl p-2 text-center">
+              <p id="focus-today-count" class="text-lg font-black text-accent leading-none">0</p>
+              <p class="text-[10px] font-bold text-accent-dark mt-0.5">Due Today</p>
+            </div>
+          </div>
+          <button id="btn-roll-overdue" type="button"
+            class="w-full py-2 rounded-xl btn-accent text-xs font-bold shadow-sm active:scale-[0.98] transition">
+            All caught up for today! 🎉
+          </button>
+        </div>
 
         <!-- Smart Focus Filter Bar -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -288,9 +287,8 @@
 
         <!-- Clean Compact Task Composer -->
         <div id="task-composer" class="card-surface bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-2.5">
-          <!-- Top Row: Inline Task Input + Voice Command + Add Button -->
           <div class="flex items-center gap-2">
-            <input id="task-title" type="text" placeholder="Add task (e.g. Call vendor tomorrow 11am urgent)"
+            <input id="task-title" type="text" placeholder="What's on your mind, or due today?"
               class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium ring-accent transition" />
             <button id="btn-dictate-task" type="button" title="Voice Command to Add Task"
               class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm shrink-0 transition" aria-label="Dictate Task">🎙</button>
@@ -298,11 +296,7 @@
               Add
             </button>
           </div>
-
-          <!-- Smart Date/Time Detection Hint -->
           <div id="smart-parse-hint" class="hidden text-[10px] font-semibold text-accent bg-accent-soft px-2.5 py-1 rounded-lg"></div>
-
-          <!-- Balanced 3-Column Row: Priority / Scope / Repeat -->
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label for="task-priority" class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 px-0.5">Priority</label>
@@ -329,8 +323,6 @@
               </select>
             </div>
           </div>
-
-          <!-- Dedicated Due & Reminder Picker Row + Auto-Coloring Category -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
               <label for="task-due" class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 px-0.5">Due & Reminder</label>
@@ -370,7 +362,7 @@
           <button type="button" data-scope-view="personal" class="scope-view-btn py-1.5 rounded-lg text-[11px] font-bold text-slate-500 transition">Personal</button>
         </div>
 
-        <!-- Split Card-Grid View: Pinned Tasks -->
+        <!-- Pinned Tasks -->
         <div id="tasks-pinned-section" class="hidden space-y-2">
           <div class="flex items-center gap-1.5 px-0.5">
             <span class="text-xs">📌</span>
@@ -380,9 +372,8 @@
           <div id="tasks-pinned-grid" class="card-grid"></div>
         </div>
 
-        <!-- Separated Work & Personal Task Sections -->
+        <!-- Work & Personal Sections -->
         <div class="grid grid-cols-1 gap-4" id="tasks-split-container">
-          <!-- Work -->
           <div id="tasks-work-section" class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
               <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Work</h2>
@@ -391,7 +382,6 @@
             <div id="tasks-work-grid" class="card-grid"></div>
           </div>
 
-          <!-- Personal -->
           <div id="tasks-personal-section" class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
               <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Personal</h2>
@@ -402,12 +392,8 @@
         </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- TAB 2: NOTES                                                     -->
-      <!-- ================================================================ -->
+      <!-- TAB 2: NOTES -->
       <section id="tab-notes" class="hidden space-y-3.5">
-
-        <!-- Auto-Expanding Note Composer -->
         <div id="note-composer" class="card-surface bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2.5">
           <input id="note-title" type="text" placeholder="Note title (optional)"
             class="w-full text-sm font-extrabold bg-transparent border-0 border-b border-slate-100 pb-1.5 focus:outline-none focus:border-accent" />
@@ -415,11 +401,7 @@
             placeholder="Write a note... (Use * then Enter for bullets • Action:, TODO:, Task:, [ ], or Remind me to... auto-creates Tasks • Cmd/Ctrl+Enter to save)"
             class="auto-textarea w-full text-xs leading-relaxed bg-transparent border-0 focus:outline-none"
             style="min-height: 88px; max-height: 380px;"></textarea>
-
-          <!-- Draft Media Previews (Photos, Ink, Voice Memos) -->
           <div id="note-draft-media" class="hidden flex flex-wrap gap-2 pt-1"></div>
-
-          <!-- Note Action Tools Row -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="btn-meeting-tpl" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold transition">+ Meeting Note</button>
@@ -437,14 +419,12 @@
           </div>
         </div>
 
-        <!-- Notes Search Bar -->
         <div class="relative">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input id="note-search" type="text" placeholder="Search notes..." class="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-8 py-2 text-xs ring-accent" />
           <button id="btn-clear-note-search" type="button" class="hidden text-slate-400 hover:text-slate-700 absolute right-2.5 top-1/2 -translate-y-1/2 text-sm">&times;</button>
         </div>
 
-        <!-- Split Card-Grid View: Pinned Notes -->
         <div id="notes-pinned-section" class="hidden space-y-2">
           <div class="flex items-center gap-1.5 px-0.5">
             <span class="text-xs">📌</span>
@@ -454,7 +434,6 @@
           <div id="notes-pinned-grid" class="card-grid"></div>
         </div>
 
-        <!-- Split Card-Grid View: Others -->
         <div class="space-y-2">
           <div class="flex items-center justify-between px-0.5">
             <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Others</h2>
@@ -464,15 +443,11 @@
         </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- TAB 3: REPORTS & ARCHIVE                                         -->
-      <!-- ================================================================ -->
+      <!-- TAB 3: WHAT YOU'VE FINISHED (Archive & Insights) -->
       <section id="tab-reports" class="hidden space-y-3.5">
-
-        <!-- Clickable KPI Stat Cards -->
         <div class="card-surface bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Archive Insights</h2>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">What you've finished</h2>
             <span id="archive-filter-badge" class="text-[10px] font-bold text-accent">Showing All</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -496,7 +471,6 @@
           <button id="btn-arch-show-all" type="button" class="text-[10px] font-bold text-slate-400 hover:text-accent">Reset filter (Show all archived items)</button>
         </div>
 
-        <!-- Isolated Archive List -->
         <div class="card-surface bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Archive</h2>
@@ -507,7 +481,7 @@
       </section>
     </main>
 
-    <!-- BOTTOM NAVIGATION (3 Clean Tabs) -->
+    <!-- BOTTOM NAVIGATION -->
     <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2 grid grid-cols-3 z-30">
       <button id="nav-tasks" type="button" data-tab="tasks" class="nav-btn flex flex-col items-center gap-0.5 py-0.5 text-accent font-bold transition">
         <i data-lucide="check-square" class="w-4 h-4"></i>
@@ -519,14 +493,12 @@
       </button>
       <button id="nav-reports" type="button" data-tab="reports" class="nav-btn flex flex-col items-center gap-0.5 py-0.5 text-slate-400 font-bold transition">
         <i data-lucide="archive" class="w-4 h-4"></i>
-        <span class="text-[10px]">Reports & Archive</span>
+        <span class="text-[10px]">Finished</span>
       </button>
     </nav>
   </div>
 
-  <!-- SECTION 5: MODALS (Edit Task, Edit Note, Ink Pad, Esc Confirm) -->
-
-  <!-- Edit Task Modal -->
+  <!-- SECTION 5: MODALS -->
   <div id="modal-edit-task" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-surface bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-4 space-y-3">
       <div class="flex items-center justify-between">
@@ -551,7 +523,11 @@
           <option value="monthly">Monthly</option>
         </select>
       </div>
-      <input id="edit-task-due" type="datetime-local" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] font-medium" />
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="edit-task-due" type="datetime-local" class="flex-1 min-w-[180px] bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] font-medium" />
+        <button id="btn-modal-resched-tomorrow" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold">+1 Day</button>
+        <button id="btn-modal-resched-nextmon" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold">Next Mon</button>
+      </div>
       <div>
         <label for="edit-task-category" class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5 px-0.5">Category (Auto-Colors Card)</label>
         <select id="edit-task-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 text-[11px] font-semibold ring-accent">
@@ -575,7 +551,6 @@
     </div>
   </div>
 
-  <!-- Edit Note Modal -->
   <div id="modal-edit-note" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-surface bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-4 space-y-3">
       <div class="flex items-center justify-between">
@@ -601,7 +576,6 @@
     </div>
   </div>
 
-  <!-- Ink Pad Modal -->
   <div id="modal-ink" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-surface bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md p-3.5 space-y-2.5">
       <div class="flex items-center justify-between">
@@ -623,7 +597,6 @@
     </div>
   </div>
 
-  <!-- Global Escape Save / Don't Save Prompt Modal -->
   <div id="modal-esc-confirm" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-surface bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-xs p-4 space-y-3 text-center">
       <p id="esc-confirm-msg" class="text-xs font-bold">Save your changes before closing?</p>
@@ -634,10 +607,9 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl max-w-[90vw] truncate"></div>
 
-  <!-- SECTION 6: FIREBASE CONFIG (Replace/verify for production hosting) -->
+  <!-- SECTION 6: FIREBASE CONFIG -->
   <script>
     window.FIREBASE_CONFIG = {
       apiKey: "AIzaSyBLAd_Os8lSfbmLkqo5n1fA55tY8v1QnXI",
@@ -658,7 +630,7 @@
       const $ = (id) => document.getElementById(id);
 
       const THEMES = [
-        { id: "purple",  name: "Nutanix Purple", color: "#7c3aed" },
+        { id: "purple",  name: "Buddy Purple",   color: "#7c3aed" },
         { id: "indigo",  name: "Indigo",         color: "#4f46e5" },
         { id: "blue",    name: "Blue",           color: "#2563eb" },
         { id: "emerald", name: "Emerald",        color: "#059669" },
@@ -670,12 +642,12 @@
         { id: "cyan",    name: "Cyan",           color: "#0891b2" }
       ];
 
-      // App State
       let state = {
         tasks: [],
         notes: [],
         archive: [],
         categories: [],
+        categoriesUpdatedAt: 0,
         deletedIds: [],
         migratedLegacyV1: false,
         theme: "purple",
@@ -683,6 +655,7 @@
         expanded: false,
         activeTab: "tasks",
         taskFilter: "all",
+        taskScopeView: "all",
         activeCategory: "ALL",
         archiveFilter: "all",
         remindersEnabled: false
@@ -708,9 +681,12 @@
       let escAction = null;
       let toastTimer = null;
 
-      // Helpers
       const uid = (p = "id") => `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      const toLocalDatetimeInput = (d) => {
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      };
       const fmtStamp = (ts) => {
         const d = new Date(ts || Date.now());
         return d.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short" }) +
@@ -738,9 +714,30 @@
         el.style.height = Math.min(el.scrollHeight, maxH) + "px";
       }
 
-      // Working Email (Outlook Web) & WhatsApp Share Helpers
+      // Compute +1 Day or Next Monday datetime string (preserving existing time or defaulting to 10:00 AM)
+      function getRescheduledDue(currentDue, mode) {
+        const base = currentDue ? new Date(currentDue) : new Date();
+        const valid = !isNaN(base.getTime()) ? base : new Date();
+        const target = new Date();
+        const h = currentDue ? valid.getHours() : 10;
+        const m = currentDue ? valid.getMinutes() : 0;
+
+        if (mode === "tomorrow") {
+          target.setDate(target.getDate() + 1);
+          target.setHours(h, m, 0, 0);
+        } else if (mode === "nextmon") {
+          const day = target.getDay();
+          const diff = (1 - day + 7) % 7 || 7;
+          target.setDate(target.getDate() + diff);
+          target.setHours(h, m, 0, 0);
+        } else if (mode === "today") {
+          target.setHours(Math.max(new Date().getHours() + 1, 10), 0, 0, 0);
+        }
+        return toLocalDatetimeInput(target);
+      }
+
       function openNoteInOutlook(title, body) {
-        const subject = encodeURIComponent(title || "Note from JM's Assistant");
+        const subject = encodeURIComponent(title || "Note from Buddy");
         const content = encodeURIComponent(body || "");
         window.open(`https://outlook.office.com/mail/deeplink/compose?subject=${subject}&body=${content}`, "_blank", "noopener");
       }
@@ -750,7 +747,7 @@
         window.open(`https://wa.me/?text=${encodeURIComponent(text.trim())}`, "_blank", "noopener");
       }
 
-      // SECTION 7.1: PERSISTENCE & LEGACY LOCALSTORAGE RECOVERY
+      // PERSISTENCE
       function saveState() {
         try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
       }
@@ -766,63 +763,11 @@
 
         if (!Array.isArray(state.deletedIds)) state.deletedIds = [];
         if (!Array.isArray(state.categories)) state.categories = [];
-        const deletedSet = new Set(state.deletedIds.map(String));
-
-        if (!state.migratedLegacyV1) {
-          let recovered = 0;
-          const taskIds = new Set(state.tasks.map((t) => String(t.id)));
-          const noteIds = new Set(state.notes.map((n) => String(n.id)));
-          const archIds = new Set(state.archive.map((a) => String(a.id)));
-
-          try {
-            for (let i = 0; i < localStorage.length; i++) {
-              const k = localStorage.key(i);
-              if (!k || k === STORE_KEY || k.startsWith("firebase:")) continue;
-              const parsed = JSON.parse(localStorage.getItem(k) || "null");
-              if (!parsed || typeof parsed !== "object") continue;
-
-              if (Array.isArray(parsed.tasks)) {
-                parsed.tasks.forEach((t) => {
-                  const id = String(t?.id || "");
-                  if (id && !taskIds.has(id) && !deletedSet.has(id)) {
-                    state.tasks.push({ ...t, updatedAt: t.updatedAt || t.createdAt || Date.now() });
-                    taskIds.add(id);
-                    recovered++;
-                  }
-                });
-              }
-              if (Array.isArray(parsed.notes)) {
-                parsed.notes.forEach((n) => {
-                  const id = String(n?.id || "");
-                  if (id && !noteIds.has(id) && !deletedSet.has(id)) {
-                    state.notes.push({ ...n, updatedAt: n.updatedAt || n.createdAt || Date.now() });
-                    noteIds.add(id);
-                    recovered++;
-                  }
-                });
-              }
-              if (Array.isArray(parsed.archive)) {
-                parsed.archive.forEach((a) => {
-                  const id = String(a?.id || "");
-                  if (id && !archIds.has(id) && !deletedSet.has(id)) {
-                    state.archive.push({ ...a, updatedAt: a.updatedAt || a.archivedAt || Date.now() });
-                    archIds.add(id);
-                    recovered++;
-                  }
-                });
-              }
-            }
-          } catch {}
-
-          state.migratedLegacyV1 = true;
-          saveState();
-          if (recovered > 0) {
-            setTimeout(() => showToast(`Recovered ${recovered} legacy item(s)`), 350);
-          }
-        }
+        if (!Array.isArray(state.tasks)) state.tasks = [];
+        if (!Array.isArray(state.notes)) state.notes = [];
+        if (!Array.isArray(state.archive)) state.archive = [];
       }
 
-      // Strict Archive Guard: Exclude deletedIds AND any original ID currently in Archive
       function getExcludedIds() {
         const set = new Set((state.deletedIds || []).map(String));
         (state.archive || []).forEach((a) => {
@@ -831,7 +776,6 @@
         return set;
       }
 
-      // Last-write-wins merge using updatedAt timestamp & deletedIds/archive tombstones
       function mergeByUpdatedAt(localArr = [], remoteArr = [], excludeArchivedIds = true) {
         const deletedSet = excludeArchivedIds ? getExcludedIds() : new Set((state.deletedIds || []).map(String));
         const map = new Map();
@@ -847,9 +791,7 @@
           const existing = map.get(key);
           const rTime = Number(item.updatedAt || item.createdAt || item.archivedAt || 0);
           const lTime = Number(existing?.updatedAt || existing?.createdAt || existing?.archivedAt || 0);
-          if (!existing || rTime >= lTime) {
-            map.set(key, item);
-          }
+          if (!existing || rTime >= lTime) map.set(key, item);
         });
         return Array.from(map.values()).filter((x) => !x._deleted && !deletedSet.has(String(x.id)));
       }
@@ -864,9 +806,21 @@
         saveState();
         renderAll();
       };
+
+      window.jmMergeCloudCategories = (remoteCats, remoteUpdatedAt) => {
+        if (!Array.isArray(remoteCats)) return;
+        const rTime = Number(remoteUpdatedAt || 0);
+        const lTime = Number(state.categoriesUpdatedAt || 0);
+        if (rTime >= lTime || !state.categories.length) {
+          state.categories = remoteCats.filter((c) => c && typeof c.name === "string" && c.name.trim());
+          state.categoriesUpdatedAt = rTime || Date.now();
+          saveState();
+          renderTasks();
+        }
+      };
+
       window.jmGetLocalState = () => state;
 
-      // SECTION 7.2: LAYOUT, THEMES & TAB SWITCHING
       function applyAppearance() {
         document.body.setAttribute("data-theme", state.theme || "purple");
         document.body.classList.remove("surface-light", "surface-paper", "surface-dark");
@@ -905,19 +859,16 @@
         $("tab-tasks").classList.toggle("hidden", tab !== "tasks");
         $("tab-notes").classList.toggle("hidden", tab !== "notes");
         $("tab-reports").classList.toggle("hidden", tab !== "reports");
-
         document.querySelectorAll(".nav-btn").forEach((btn) => {
           const active = btn.dataset.tab === tab;
           btn.classList.toggle("text-accent", active);
           btn.classList.toggle("text-slate-400", !active);
         });
-
         if (tab === "notes") setExpandedView(true);
         saveState();
         renderAll();
       }
 
-      // SECTION 7.3: NATURAL LANGUAGE QUICK-ADD & ACTION EXTRACTION
       function parseQuickTask(text) {
         let priority = null;
         let dueDate = null;
@@ -969,8 +920,7 @@
 
         if (dateMatched || timeMatched) {
           if (!timeMatched) d.setHours(10, 0, 0, 0);
-          const pad = (n) => String(n).padStart(2, "0");
-          dueDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+          dueDate = toLocalDatetimeInput(d);
         }
 
         return { title, priority, dueDate };
@@ -987,7 +937,6 @@
         return actions;
       }
 
-      // SECTION 7.4: AUTO-BULLET ON ENTER (* MARK)
       function attachAutoBullet(textarea) {
         if (!textarea) return;
         textarea.addEventListener("keydown", (e) => {
@@ -1019,7 +968,6 @@
         });
       }
 
-      // SECTION 7.5: CRUD ACTIONS (TASKS, NOTES, ARCHIVE)
       const isOverdue = (t) => !t.done && t.due && new Date(t.due).getTime() < Date.now();
       const isToday = (t) => {
         if (!t.due) return false;
@@ -1041,6 +989,12 @@
         state.tasks.unshift(clean);
         saveState();
         window.jmSyncTask?.(clean);
+      }
+
+      function syncCategoriesNow() {
+        state.categoriesUpdatedAt = Date.now();
+        saveState();
+        window.jmSyncCategories?.(state.categories, state.categoriesUpdatedAt);
       }
 
       function createTaskFromForm() {
@@ -1073,7 +1027,7 @@
         manualPrioritySelected = false;
         $("smart-parse-hint").classList.add("hidden");
         renderTasks();
-        showToast(due ? "Task added with reminder 🔔" : "Task added");
+        showToast(due ? "Added with reminder 🔔" : "Added to Buddy");
       }
 
       function createNoteFromForm() {
@@ -1145,7 +1099,20 @@
         });
       }
 
-      // SECTION 7.6: RENDER SPLIT CARD-GRID VIEWS & CATEGORY SYSTEM
+      function renderFocusCard() {
+        const openTasks = state.tasks.filter((t) => !t._deleted && !t.done);
+        const overdueCount = openTasks.filter(isOverdue).length;
+        const todayCount = openTasks.filter((t) => isToday(t) && !isOverdue(t)).length;
+        $("focus-overdue-count").textContent = overdueCount;
+        $("focus-today-count").textContent = todayCount;
+        const btn = $("btn-roll-overdue");
+        btn.disabled = overdueCount === 0;
+        btn.classList.toggle("opacity-60", overdueCount === 0);
+        btn.textContent = overdueCount > 0
+          ? `Move ${overdueCount} Overdue to Today`
+          : "All caught up for today! 🎉";
+      }
+
       function renderCategoryControls() {
         const dotsBox = $("new-cat-color-dots");
         if (dotsBox) {
@@ -1219,7 +1186,7 @@
                 window.jmSyncTask?.(t);
               }
             });
-            saveState();
+            syncCategoriesNow();
             renderTasks();
             showToast(`"${cat.name}" → ${CAT_COLORS[idx].name}`);
           });
@@ -1239,7 +1206,7 @@
               }
             });
             if (state.activeCategory === name) state.activeCategory = "ALL";
-            saveState();
+            syncCategoriesNow();
             renderTasks();
             showToast(`Removed category "${name}"`);
           });
@@ -1256,7 +1223,7 @@
         const colorId = catObj ? catObj.color : (t.color || "default");
         const catMeta = getCatColorMeta(colorId);
         return `
-          <div class="card-surface task-card-colored card-color-${esc(colorId)} bg-white border ${t.pinned ? "border-accent" : "border-slate-200"} rounded-2xl p-3 shadow-sm flex flex-col justify-between gap-2.5 cursor-pointer hover:shadow-md transition" data-open-task="${esc(t.id)}">
+          <div class="card-surface task-card-colored card-color-${esc(colorId)} bg-white border ${t.pinned ? "border-accent" : "border-slate-200"} rounded-2xl p-3 shadow-sm flex flex-col justify-between gap-2 cursor-pointer hover:shadow-md transition" data-open-task="${esc(t.id)}">
             <div class="flex items-start gap-2.5">
               <button type="button" data-complete-task="${esc(t.id)}" title="Complete & Archive"
                 class="mt-0.5 w-5 h-5 rounded-full border-2 border-slate-300 hover:border-accent flex items-center justify-center shrink-0 transition"></button>
@@ -1274,11 +1241,13 @@
               <button type="button" data-pin-task="${esc(t.id)}" title="${t.pinned ? "Unpin Task" : "Pin Task"}"
                 class="pin-btn ${t.pinned ? "pinned" : ""} w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-xs shrink-0 transition">📌</button>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[10px]">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-black/5 text-[10px]">
               <span class="font-semibold ${over ? "text-rose-600" : "text-slate-500"} truncate">
                 ${dueLabel ? `🔔 ${esc(dueLabel)}${over ? " • Overdue" : ""}` : "No due date"}
               </span>
               <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-resched-task="${esc(t.id)}" data-resched-mode="tomorrow" title="Move to Tomorrow (+1 Day)" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[10px]">+1d</button>
+                <button type="button" data-resched-task="${esc(t.id)}" data-resched-mode="nextmon" title="Move to Next Monday" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[10px]">Mon</button>
                 ${t.due ? `<button type="button" data-ics-task="${esc(t.id)}" title="Add to Calendar (.ics)" class="px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[10px]">📅</button>` : ""}
                 <button type="button" data-wa-task="${esc(t.id)}" title="Share Task to WhatsApp" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-[10px]">WA</button>
                 <button type="button" data-edit-task="${esc(t.id)}" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[10px]">Edit</button>
@@ -1288,6 +1257,7 @@
       }
 
       function renderTasks() {
+        renderFocusCard();
         renderCategoryControls();
         const q = $("task-search").value.trim().toLowerCase();
         const scopeView = state.taskScopeView || "all";
@@ -1320,12 +1290,12 @@
         $("tasks-work-count").textContent = `${work.length} active`;
         $("tasks-work-grid").innerHTML = work.length
           ? work.map(taskCardHTML).join("")
-          : `<div class="col-span-full card-surface bg-white border border-dashed border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-400">No work tasks here.</div>`;
+          : `<div class="col-span-full card-surface bg-white border border-dashed border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-400">You're all clear on work tasks!</div>`;
 
         $("tasks-personal-count").textContent = `${personal.length} active`;
         $("tasks-personal-grid").innerHTML = personal.length
           ? personal.map(taskCardHTML).join("")
-          : `<div class="col-span-full card-surface bg-white border border-dashed border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-400">No personal tasks here.</div>`;
+          : `<div class="col-span-full card-surface bg-white border border-dashed border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-400">You're all clear on personal tasks!</div>`;
 
         bindTaskCardEvents();
       }
@@ -1333,6 +1303,7 @@
       function bindTaskCardEvents() {
         document.querySelectorAll("[data-pin-task]").forEach((btn) => {
           btn.addEventListener("click", (e) => {
+            e.preventDefault();
             e.stopPropagation();
             const t = state.tasks.find((x) => x.id === btn.dataset.pinTask);
             if (!t) return;
@@ -1349,6 +1320,22 @@
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
             completeAndArchiveTask(btn.dataset.completeTask);
+          });
+        });
+
+        document.querySelectorAll("[data-resched-task]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const t = state.tasks.find((x) => x.id === btn.dataset.reschedTask);
+            if (!t) return;
+            const mode = btn.dataset.reschedMode;
+            t.due = getRescheduledDue(t.due, mode);
+            t.updatedAt = Date.now();
+            notifiedIds.delete(t.id);
+            saveState();
+            window.jmSyncTask?.(t);
+            renderTasks();
+            showToast(mode === "tomorrow" ? "Moved to Tomorrow (+1 Day)" : "Moved to Next Monday");
           });
         });
 
@@ -1392,9 +1379,7 @@
           if (t.repeat === "daily") base.setDate(base.getDate() + 1);
           else if (t.repeat === "weekly") base.setDate(base.getDate() + 7);
           else if (t.repeat === "monthly") base.setMonth(base.getMonth() + 1);
-          const pad = (n) => String(n).padStart(2, "0");
-          const nextDue = `${base.getFullYear()}-${pad(base.getMonth() + 1)}-${pad(base.getDate())}T${pad(base.getHours())}:${pad(base.getMinutes())}`;
-          addTaskObject({ ...t, id: uid("task"), done: false, due: nextDue, createdAt: Date.now(), updatedAt: Date.now() });
+          addTaskObject({ ...t, id: uid("task"), done: false, due: toLocalDatetimeInput(base), createdAt: Date.now(), updatedAt: Date.now() });
         }
 
         const now = Date.now();
@@ -1412,7 +1397,7 @@
         window.jmSyncArchive?.(archRec);
         window.jmDeleteCloud?.("tasks", t.id);
         renderAll();
-        showToast("Completed & archived ✓");
+        showToast("Nice! Moved to 'What you've finished'");
       }
 
       function noteCardHTML(n) {
@@ -1454,7 +1439,6 @@
           if (!q) return true;
           return (n.title || "").toLowerCase().includes(q) || (n.body || "").toLowerCase().includes(q);
         });
-
         list.sort((a, b) => Number(b.updatedAt || b.createdAt || 0) - Number(a.updatedAt || a.createdAt || 0));
         const isPinned = (x) => x.pinned === true || x.pinned === "true";
         const pinned = list.filter(isPinned);
@@ -1467,7 +1451,7 @@
         $("notes-other-count").textContent = `${others.length} notes`;
         $("notes-other-grid").innerHTML = others.length
           ? others.map(noteCardHTML).join("")
-          : `<div class="col-span-full card-surface bg-white border border-dashed border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">No notes yet. Start typing above!</div>`;
+          : `<div class="col-span-full card-surface bg-white border border-dashed border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-400">No notes yet. Jot something down above!</div>`;
 
         bindNoteCardEvents();
       }
@@ -1503,10 +1487,10 @@
             e.stopPropagation();
             const n = state.notes.find((x) => x.id === btn.dataset.emailNote);
             if (!n) return;
-            const subject = encodeURIComponent(n.title || "Note from JM's Assistant");
+            const subject = encodeURIComponent(n.title || "Note from Buddy");
             const body = encodeURIComponent(n.body || "");
             window.open(`mailto:?subject=${subject}&body=${body}`, "_blank", "noopener");
-            showToast("Opening email app (use Edit → Outlook Web if on desktop)");
+            showToast("Opening email app (use Edit → Outlook Web on desktop)");
           });
         });
 
@@ -1575,7 +1559,7 @@
         window.jmSyncArchive?.(rec);
         window.jmDeleteCloud?.(type === "task" ? "tasks" : "notes", id);
         renderAll();
-        showToast("Moved to Archive");
+        showToast("Moved to Finished");
       }
 
       function renderReports() {
@@ -1665,7 +1649,6 @@
         renderReports();
       }
 
-      // SECTION 7.7: EDIT MODALS
       function openEditTask(id) {
         const t = state.tasks.find((x) => x.id === id);
         if (!t) return;
@@ -1698,7 +1681,6 @@
         setTimeout(() => autoExpandTextarea($("edit-note-body"), maxH), 30);
       }
 
-      // SECTION 7.8: CALENDAR (.ICS) EXPORT & CATCH-UP REMINDER CHECKER
       function exportTaskICS(t) {
         if (!t?.due) { showToast("Set a due date first to export .ics"); return; }
         const start = new Date(t.due);
@@ -1706,9 +1688,9 @@
         const end = new Date(start.getTime() + 30 * 60000);
         const toICS = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
         const ics = [
-          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JM Personal Assistant//EN",
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Buddy Personal Sidekick//EN",
           "BEGIN:VEVENT",
-          `UID:${t.id}@jmassistant`,
+          `UID:${t.id}@buddy`,
           `DTSTAMP:${toICS(new Date())}`,
           `DTSTART:${toICS(start)}`,
           `DTEND:${toICS(end)}`,
@@ -1753,7 +1735,7 @@
             playReminderChime();
             showToast(`🔔 Reminder: ${t.title}`);
             if (state.remindersEnabled && "Notification" in window && Notification.permission === "granted") {
-              try { new Notification("JM's Personal Assistant", { body: t.title }); } catch {}
+              try { new Notification("Buddy", { body: t.title }); } catch {}
             }
           }
         });
@@ -1761,7 +1743,7 @@
       setInterval(checkReminders, 30000);
       setTimeout(checkReminders, 1500);
 
-      // SECTION 7.9: GLOBAL ESCAPE (Save / Don't Save Prompt)
+      // Escape Confirm Modal
       function askEsc(msg, onSave, onDiscard) {
         $("esc-confirm-msg").textContent = msg;
         escAction = { onSave, onDiscard };
@@ -1811,7 +1793,7 @@
         }
       });
 
-      // SECTION 7.10: WIRE UP ALL UI EVENTS
+      // Header Actions
       $("btn-account-menu").addEventListener("click", () => { $("theme-menu").classList.add("hidden"); $("account-menu").classList.toggle("hidden"); });
       $("btn-close-account").addEventListener("click", () => $("account-menu").classList.add("hidden"));
       $("btn-theme-menu").addEventListener("click", () => { $("account-menu").classList.add("hidden"); renderThemeGrid(); $("theme-menu").classList.toggle("hidden"); });
@@ -1838,20 +1820,75 @@
         location.reload();
       });
 
+      // Export JSON Backup
       $("btn-backup").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `jm_assistant_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `buddy_backup_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
-        showToast("JSON Backup exported");
+        showToast("Buddy JSON Backup exported");
+      });
+
+      // NEW: Import / Restore JSON Backup
+      $("input-import-backup").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.tasks) && !Array.isArray(parsed.notes) && !Array.isArray(parsed.archive))) {
+              showToast("Invalid backup file format");
+              return;
+            }
+            if (Array.isArray(parsed.archive)) state.archive = mergeByUpdatedAt(state.archive, parsed.archive, false);
+            if (Array.isArray(parsed.tasks)) state.tasks = mergeByUpdatedAt(state.tasks, parsed.tasks, true);
+            if (Array.isArray(parsed.notes)) state.notes = mergeByUpdatedAt(state.notes, parsed.notes, true);
+            if (Array.isArray(parsed.categories)) {
+              const existingNames = new Set((state.categories || []).map((c) => c.name.toLowerCase()));
+              parsed.categories.forEach((c) => {
+                if (c && c.name && !existingNames.has(c.name.toLowerCase())) {
+                  state.categories.push(c);
+                  existingNames.add(c.name.toLowerCase());
+                }
+              });
+              syncCategoriesNow();
+            }
+            saveState();
+            renderAll();
+            showToast("Backup restored successfully!");
+          } catch {
+            showToast("Could not read JSON backup file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // NEW: Move Overdue to Today
+      $("btn-roll-overdue").addEventListener("click", () => {
+        let moved = 0;
+        const now = Date.now();
+        state.tasks.forEach((t) => {
+          if (isOverdue(t)) {
+            t.due = getRescheduledDue(t.due, "today");
+            t.updatedAt = now;
+            notifiedIds.delete(t.id);
+            window.jmSyncTask?.(t);
+            moved++;
+          }
+        });
+        saveState();
+        renderTasks();
+        showToast(moved ? `Moved ${moved} overdue task(s) to Today!` : "All caught up!");
       });
 
       $("btn-email-digest").addEventListener("click", () => {
         const open = state.tasks.filter((t) => !t.done).map((t) => `- [${(t.priority || "urgent").toUpperCase()}] ${t.title}${t.due ? ` (${fmtDue(t.due)})` : ""}`).join("\n");
         const notes = state.notes.slice(0, 5).map((n) => `• ${n.title}: ${(n.body || "").slice(0, 100)}`).join("\n");
-        const body = encodeURIComponent(`JM's Personal Assistant Digest\n\nOPEN TASKS:\n${open || "None"}\n\nRECENT NOTES:\n${notes || "None"}`);
-        window.open(`mailto:?subject=${encodeURIComponent("JM Assistant Daily Digest")}&body=${body}`, "_blank", "noopener");
+        const body = encodeURIComponent(`Buddy Daily Digest\n\nOPEN TASKS:\n${open || "None"}\n\nRECENT NOTES:\n${notes || "None"}`);
+        window.open(`mailto:?subject=${encodeURIComponent("Buddy Daily Digest")}&body=${body}`, "_blank", "noopener");
       });
 
       $("btn-wa-digest").addEventListener("click", () => {
@@ -1864,16 +1901,11 @@
           .slice(0, 5)
           .map((n) => `• *${n.title || "Untitled"}:* ${(n.body || "").slice(0, 120)}`)
           .join("\n");
-        const msg = `*JM's Personal Assistant Digest*\n\n*OPEN TASKS:*\n${openTasks || "None"}\n\n*RECENT NOTES:*\n${recentNotes || "None"}`;
-        shareToWhatsApp(msg);
+        shareToWhatsApp(`*Buddy Daily Digest*\n\n*OPEN TASKS:*\n${openTasks || "None"}\n\n*RECENT NOTES:*\n${recentNotes || "None"}`);
       });
 
-      // Nav Tabs
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-
-      // Task Filters & Scope View Toggle
+      // Tabs, Filters, Scope View
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
       document.querySelectorAll(".filter-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.taskFilter = btn.dataset.filter;
@@ -1883,7 +1915,6 @@
           renderTasks();
         });
       });
-
       document.querySelectorAll(".scope-view-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.taskScopeView = btn.dataset.scopeView;
@@ -1891,6 +1922,14 @@
             x.className = "scope-view-btn py-1.5 rounded-lg text-[11px] font-bold transition " + (x === btn ? "btn-accent" : "text-slate-500");
           });
           renderTasks();
+        });
+      });
+
+      // Archive KPI filter buttons (wired cleanly)
+      document.querySelectorAll(".arch-kpi").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.archiveFilter = btn.dataset.archFilter;
+          renderReports();
         });
       });
 
@@ -1909,18 +1948,16 @@
       $("task-title").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); createTaskFromForm(); } });
       $("btn-add-task").addEventListener("click", createTaskFromForm);
 
-      // Custom Category Creator Listener
       const addCustomCategory = () => {
         const name = $("new-cat-name").value.trim();
         if (!name) return;
-        if (!Array.isArray(state.categories)) state.categories = [];
         if (state.categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
           showToast(`Category "${name}" already exists`);
           return;
         }
         state.categories.push({ name, color: newCatColorId });
         $("new-cat-name").value = "";
-        saveState();
+        syncCategoriesNow();
         renderTasks();
         showToast(`Created "${name}" (${getCatColorMeta(newCatColorId).name})`);
       };
@@ -1948,13 +1985,13 @@
         taskRecog.start();
       });
 
-      // Search Bars
+      // Search
       $("task-search").addEventListener("input", () => { $("btn-clear-task-search").classList.toggle("hidden", !$("task-search").value); renderTasks(); });
       $("btn-clear-task-search").addEventListener("click", () => { $("task-search").value = ""; $("btn-clear-task-search").classList.add("hidden"); renderTasks(); });
       $("note-search").addEventListener("input", () => { $("btn-clear-note-search").classList.toggle("hidden", !$("note-search").value); renderNotes(); });
       $("btn-clear-note-search").addEventListener("click", () => { $("note-search").value = ""; $("btn-clear-note-search").classList.add("hidden"); renderNotes(); });
 
-      // Note Composer (Auto-Expand + Auto-Bullet + Cmd/Ctrl+Enter Save)
+      // Notes
       $("note-body").addEventListener("focus", () => setExpandedView(true));
       $("note-body").addEventListener("input", () => autoExpandTextarea($("note-body"), 380));
       $("edit-note-body").addEventListener("input", () => autoExpandTextarea($("edit-note-body"), Math.round(window.innerHeight * 0.65)));
@@ -1974,7 +2011,6 @@
         $("note-body").focus();
       });
 
-      // Photo Attachment
       $("note-photo-input").addEventListener("change", (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -1985,7 +2021,6 @@
         e.target.value = "";
       });
 
-      // Voice Memo (iOS Safari compatible MIME + chunking)
       let mediaRecorder = null, voiceChunks = [];
       $("btn-record-voice").addEventListener("click", async () => {
         if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); return; }
@@ -2008,7 +2043,6 @@
         } catch { showToast("Microphone permission denied"); }
       });
 
-      // Dictate (Web Speech API)
       let recog = null, dictating = false;
       $("btn-dictate-note").addEventListener("click", () => {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2029,7 +2063,7 @@
         recog.start();
       });
 
-      // Ink Pad (Touch & Apple Pencil friendly)
+      // Ink Pad
       const canvas = $("ink-canvas"), ctx = canvas.getContext("2d");
       let inkTool = "pen", drawing = false, inkHistory = [];
       const saveInkSnap = () => { inkHistory.push(canvas.toDataURL()); if (inkHistory.length > 20) inkHistory.shift(); };
@@ -2037,10 +2071,7 @@
         const r = canvas.getBoundingClientRect();
         return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
       };
-      canvas.addEventListener("pointerdown", (e) => {
-        e.preventDefault(); saveInkSnap(); drawing = true;
-        const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
-      });
+      canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); saveInkSnap(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
       canvas.addEventListener("pointermove", (e) => {
         if (!drawing) return; e.preventDefault();
         const p = getPos(e);
@@ -2075,6 +2106,14 @@
 
       // Edit Task Modal Actions
       $("btn-close-edit-task").addEventListener("click", () => $("modal-edit-task").classList.add("hidden"));
+      $("btn-modal-resched-tomorrow").addEventListener("click", () => {
+        $("edit-task-due").value = getRescheduledDue($("edit-task-due").value, "tomorrow");
+        showToast("Set to Tomorrow (+1 Day)");
+      });
+      $("btn-modal-resched-nextmon").addEventListener("click", () => {
+        $("edit-task-due").value = getRescheduledDue($("edit-task-due").value, "nextmon");
+        showToast("Set to Next Monday");
+      });
       $("btn-save-edit-task").addEventListener("click", () => {
         const t = state.tasks.find((x) => x.id === editingTaskId);
         if (!t) return;
@@ -2088,6 +2127,7 @@
         const catObj = getCategoryObj(t.category);
         t.color = catObj ? catObj.color : "default";
         t.updatedAt = Date.now();
+        notifiedIds.delete(t.id);
         saveState(); window.jmSyncTask?.(t);
         $("modal-edit-task").classList.add("hidden"); renderTasks(); showToast("Task updated");
       });
@@ -2122,7 +2162,7 @@
         $("modal-edit-note").classList.add("hidden"); renderAll(); showToast("Converted note to task");
       });
       $("btn-modal-email-note").addEventListener("click", () => {
-        const subject = encodeURIComponent($("edit-note-title").value.trim() || "Note from JM's Assistant");
+        const subject = encodeURIComponent($("edit-note-title").value.trim() || "Note from Buddy");
         const body = encodeURIComponent($("edit-note-body").value.trim());
         window.open(`mailto:?subject=${subject}&body=${body}`, "_blank", "noopener");
       });
@@ -2131,7 +2171,7 @@
       });
       $("btn-arch-show-all").addEventListener("click", () => { state.archiveFilter = "all"; renderReports(); });
 
-      // Boot App
+      // Boot
       loadState();
       applyAppearance();
       if (window.lucide?.createIcons) window.lucide.createIcons();
@@ -2139,7 +2179,7 @@
     })();
   </script>
 
-  <!-- SECTION 8: FIREBASE CLOUD SYNC MODULE (Graceful Offline Fallback) -->
+  <!-- SECTION 8: FIREBASE CLOUD SYNC MODULE (Includes Categories Sync) -->
   <script type="module">
     const el = (id) => document.getElementById(id);
 
@@ -2186,9 +2226,10 @@
           await Promise.all([
             ...(st.tasks || []).map((t) => setDoc(doc(db, "users", currentUid, "tasks", String(t.id)), { ...t, updatedAt: Number(t.updatedAt || t.createdAt || Date.now()) }, { merge: true })),
             ...(st.notes || []).map((n) => setDoc(doc(db, "users", currentUid, "notes", String(n.id)), { ...n, updatedAt: Number(n.updatedAt || n.createdAt || Date.now()) }, { merge: true })),
-            ...(st.archive || []).map((a) => setDoc(doc(db, "users", currentUid, "archive", String(a.id)), { ...a, updatedAt: Number(a.updatedAt || a.archivedAt || Date.now()) }, { merge: true }))
+            ...(st.archive || []).map((a) => setDoc(doc(db, "users", currentUid, "archive", String(a.id)), { ...a, updatedAt: Number(a.updatedAt || a.archivedAt || Date.now()) }, { merge: true })),
+            setDoc(doc(db, "users", currentUid, "meta", "categories"), { list: st.categories || [], updatedAt: Number(st.categoriesUpdatedAt || Date.now()) }, { merge: true })
           ]);
-          window.showToast?.("All local items synced to cloud!");
+          window.showToast?.("All local items & categories synced!");
         } catch (err) {
           window.showToast?.(`Sync error: ${err?.code || err?.message}`);
         }
@@ -2212,6 +2253,12 @@
             .catch((err) => window.showToast?.(`Archive sync failed: ${err?.code || err?.message}`));
         }
       };
+      window.jmSyncCategories = (list, updatedAt) => {
+        if (currentUid) {
+          setDoc(doc(db, "users", currentUid, "meta", "categories"), { list: list || [], updatedAt: Number(updatedAt || Date.now()) }, { merge: true })
+            .catch(() => {});
+        }
+      };
       window.jmDeleteCloud = (col, id) => {
         if (currentUid && id) deleteDoc(doc(db, "users", currentUid, col, String(id))).catch(() => {});
       };
@@ -2221,7 +2268,7 @@
         unsubs = [];
         if (!user) {
           currentUid = null;
-          el("sync-status-label").textContent = "Local Mode • Tap JM to Sync";
+          el("sync-status-label").textContent = "Your Daily Sidekick • Offline Saved";
           el("account-signed-out").classList.remove("hidden");
           el("account-signed-in").classList.add("hidden");
           return;
@@ -2256,6 +2303,15 @@
           onSnapshot(collection(db, "users", currentUid, "archive"),
             (snap) => { const items = []; snap.forEach((d) => { const data = d.data() || {}; items.push({ id: d.id, ...data, updatedAt: Number(data.updatedAt || data.archivedAt || 0) }); }); window.jmMergeCloudState?.(null, null, items); },
             (err) => window.showToast?.(`Cloud read error (archive): ${err?.code || err?.message}`)
+          ),
+          onSnapshot(doc(db, "users", currentUid, "meta", "categories"),
+            (snap) => {
+              if (snap.exists()) {
+                const d = snap.data() || {};
+                window.jmMergeCloudCategories?.(d.list, d.updatedAt);
+              }
+            },
+            () => {}
           )
         );
       });
@@ -2265,7 +2321,7 @@
         note.textContent = "Offline/Preview Mode: Cloud sync activates on your deployed domain.";
         note.classList.remove("hidden");
       }
-      el("sync-status-label").textContent = "Offline Local Mode";
+      el("sync-status-label").textContent = "Your Daily Sidekick • Offline Saved";
     }
   </script>
 </body>
